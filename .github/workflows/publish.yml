@@ -22,8 +22,12 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Ensure npm supports trusted publishing
+        run: npm install -g npm@latest
 
       - name: Check whether this version is already on npm
         id: version
@@ -34,19 +38,19 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           if npm view "$NAME@$VERSION" version --registry=https://registry.npmjs.org/ >/dev/null 2>&1; then
             echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "package_exists=true" >> "$GITHUB_OUTPUT"
             echo "$NAME@$VERSION is already on npm; skipping publish."
           else
             echo "published=false" >> "$GITHUB_OUTPUT"
-            echo "$NAME@$VERSION is not on npm yet; it will be published."
+            if npm view "$NAME" version --registry=https://registry.npmjs.org/ >/dev/null 2>&1; then
+              echo "package_exists=true" >> "$GITHUB_OUTPUT"
+              echo "$NAME@$VERSION is not on npm yet; it will be published."
+            else
+              echo "package_exists=false" >> "$GITHUB_OUTPUT"
+              echo "::notice::$NAME is not on npm yet. Publish version $VERSION once manually, then configure a Trusted Publisher for this repository and workflow."
+            fi
           fi
 
       - name: Publish to npm
-        if: steps.version.outputs.published == 'false'
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
-            echo "::notice::NPM_TOKEN repository secret is not set; add it in Settings > Secrets and variables > Actions, then rerun this workflow."
-            exit 0
-          fi
-          npm publish --provenance --access public --registry=https://registry.npmjs.org/
+        if: steps.version.outputs.published == 'false' && steps.version.outputs.package_exists == 'true'
+        run: npm publish --provenance --access public --registry=https://registry.npmjs.org/
