@@ -22,7 +22,16 @@
     "minimal",
     "web-search"
   ],
+  "author": "R3cordarse",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/R3cordarse/dsh-minimal-web-preset.git"
+  },
+  "homepage": "https://github.com/R3cordarse/dsh-minimal-web-preset#readme",
+  "bugs": {
+    "url": "https://github.com/R3cordarse/dsh-minimal-web-preset/issues"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
