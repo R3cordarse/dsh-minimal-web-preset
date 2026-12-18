@@ -15,14 +15,12 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    env:
-      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
@@ -44,9 +42,11 @@ jobs:
 
       - name: Publish to npm
         if: steps.version.outputs.published == 'false'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
             echo "::notice::NPM_TOKEN repository secret is not set; add it in Settings > Secrets and variables > Actions, then rerun this workflow."
             exit 0
           fi
-          npm publish --provenance --registry=https://registry.npmjs.org/
+          npm publish --provenance --access public --registry=https://registry.npmjs.org/
