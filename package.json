@@ -1,6 +1,6 @@
 {
   "name": "dsh-minimal-web-preset",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "DeepSeek Harness agent preset: the shipped minimal composition plus web_search and web_fetch, tracking the installed minimal definition at startup.",
   "type": "module",
   "main": "./lib/index.js",
