@@ -1,11 +1,24 @@
-# Bundle patch: mount this package's host plugin. At startup it reads the
-# currently installed `minimal` preset declaration from the Loader, adds the
-# model-facing web tools, and registers the resulting `minimal-web` preset.
-# The web capability seam and its providers stay on the host plane (mounted by
-# dsh-base); the preset only adds a per-preset `tool-web` row.
+# Bundle patch: mount this package's two host-plugin components.
+#
+# - `dsh-minimal-web-preset` registers the `minimal-web` preset: the currently
+#   installed `minimal` preset declaration plus the model-facing web tools.
+# - `dsh-minimal-web-preset/plus` registers the `minimal-plus` preset
+#   ("不极简的极简模式"): the same `minimal` declaration, plus filesystem tools
+#   (read/read_image/write/edit/apply_patch, glob/grep) and the web tools.
+#
+# Both components read the live `minimal` declaration from the Loader at
+# startup, so a DSH change to `minimal` flows into both presets on the next
+# Host start or profile recomposition. The web capability seam and its
+# providers stay on the host plane (mounted by dsh-base); presets only add
+# per-preset rows.
 - insert:
     - id: minimal-web-host
       name: 'dsh-minimal-web-preset'
+      config:
+        fetch: true
+        searchTimeoutMs: 60000
+    - id: minimal-plus-host
+      name: 'dsh-minimal-web-preset/plus'
       config:
         fetch: true
         searchTimeoutMs: 60000
