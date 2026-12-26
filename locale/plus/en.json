@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Minimal + file tools",
-    "description": "Registers the minimal-plus preset: enables read, read_image, write, edit, and apply_patch on the minimal composition, then adds glob, grep, web_search, and web_fetch."
+    "title": "Minimal + file and web tools",
+    "description": "Adds read, read_image, write, edit, apply_patch, glob, and grep file tools plus web_search and web_fetch to the minimal composition, and registers the minimal-plus preset."
   }
 }

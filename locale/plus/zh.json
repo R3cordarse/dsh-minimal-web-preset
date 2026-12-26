@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "极简 + 文件工具",
-    "description": "注册「不极简的极简模式」预设（minimal-plus）：在 minimal 基础上开启 read、read_image、write、edit、apply_patch，并加入 glob、grep 与 web_search、web_fetch。"
+    "title": "极简 + 文件与联网工具",
+    "description": "在极简预设上添加 read、read_image、write、edit、apply_patch、glob、grep 文件工具，以及 web_search、web_fetch 联网工具，注册为「不极简的极简模式」（minimal-plus）预设。"
   }
 }

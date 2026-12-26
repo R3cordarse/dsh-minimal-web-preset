@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Minimal agent presets",
-    "description": "Adds two agent presets on top of the minimal composition shipped with DeepSeek Harness. Minimal + web search (minimal-web) provides web_search and web_fetch; Minimal without minimal (minimal-plus) adds read, write, edit, apply_patch, glob, and grep. Both follow the installed minimal definition at startup. Choose either preset when starting a new session."
+    "title": "Minimal + web tools",
+    "description": "Adds web_search and web_fetch to the minimal composition and registers the minimal-web preset."
   }
 }

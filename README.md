@@ -61,6 +61,8 @@ searchTimeoutMs: 60000
 - `locale/zh.json`、`locale/en.json`：组合包与包根组件行（`dsh-minimal-web-preset`）；
 - `locale/plus/zh.json`、`locale/plus/en.json`：`plus` 子路径组件行（`dsh-minimal-web-preset/plus`，即 `minimal-plus-host`）。
 
+包根组件行与组合包共用一份文案，标题「极简 + 联网工具」，只介绍 `minimal-web`（`web_search` / `web_fetch`）；`plus` 组件行标题「极简 + 文件与联网工具」，介绍 `minimal-plus`（文件工具加联网工具）。两份文案互不复用对方的能力。
+
 其他界面语言按语言链回退到 `en.json`。改动这些文件后需要重新安装插件（或重新发布后再安装）才会在插件页生效，因为页面读取的是 profile 中已安装的拷贝。
 
 ## 预设细节
