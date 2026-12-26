@@ -54,6 +54,15 @@ searchTimeoutMs: 60000
 
 两个组件可以单独停用（插件管理里关掉对应行，或在 profile patch 里给该行 `disabled: true`），另一个预设不受影响。
 
+## 插件页展示
+
+插件管理页与本包相关的标题和描述来自 locale 元信息，而不是 `package.json` 的 `description`（后者只在 locale 缺失时兜底）：
+
+- `locale/zh.json`、`locale/en.json`：组合包与包根组件行（`dsh-minimal-web-preset`）；
+- `locale/plus/zh.json`、`locale/plus/en.json`：`plus` 子路径组件行（`dsh-minimal-web-preset/plus`，即 `minimal-plus-host`）。
+
+其他界面语言按语言链回退到 `en.json`。改动这些文件后需要重新安装插件（或重新发布后再安装）才会在插件页生效，因为页面读取的是 profile 中已安装的拷贝。
+
 ## 预设细节
 
 - 预设 id 固定为 `minimal-web`（顺序 6）与 `minimal-plus`（顺序 8），显示名分别为「极简 + 联网搜索」「不极简的极简模式」。

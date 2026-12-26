@@ -1,16 +1,19 @@
 {
   "name": "dsh-minimal-web-preset",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "DeepSeek Harness agent presets on the shipped minimal composition: minimal-web adds web_search and web_fetch; minimal-plus adds read/write/edit/apply_patch, glob/grep, and the web tools. Both track the installed minimal definition at startup.",
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
     ".": "./lib/index.js",
     "./plus": "./lib/plus-preset.js",
+    "./locale/*.json": "./locale/*.json",
+    "./plus/locale/*.json": "./locale/plus/*.json",
     "./package.json": "./package.json"
   },
   "files": [
     "lib",
+    "locale",
     "cordis.patch.yml",
     "README.md",
     "LICENSE"

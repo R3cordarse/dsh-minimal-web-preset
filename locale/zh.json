@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "极简 Agent 预设",
+    "description": "在 DeepSeek Harness 自带的 minimal 预设上按需增加工具：极简 + 联网搜索（minimal-web）提供 web_search 与 web_fetch 联网能力；不极简的极简模式（minimal-plus）再加上 read、write、edit、apply_patch、glob、grep 文件工具。两者在启动时跟随当前安装的 minimal 定义，新建会话时在预设选择器中选择。"
+  }
+}
